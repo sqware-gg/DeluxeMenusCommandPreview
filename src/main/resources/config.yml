@@ -1,0 +1,67 @@
+# DeluxeMenusCommandPreview
+# Registers real server commands that forward to DeluxeMenus menus so the
+# Minecraft client shows them as valid while typing.
+config-version: 1
+
+settings:
+  # If true, this plugin will not register a command label that another plugin
+  # already owns. This avoids taking over existing commands.
+  skip-existing-commands: true
+
+  # Try to refresh the server command tree after registering/reloading commands.
+  # If the platform does not expose this hook, players may need to relog after
+  # a reload. Startup registration works for players who join afterwards.
+  sync-command-tree-after-registration: true
+
+  log-registration: true
+
+messages:
+  prefix: "&bMenuPreview &8› &7"
+  player-only: "&cOnly players can use this command."
+  no-permission: "&cYou do not have permission to use this command."
+  menu-unavailable: "&cThat menu could not be opened right now."
+  reloaded: "&aReloaded command previews."
+
+commands:
+  shop:
+    enabled: true
+    command: "shop"
+    aliases:
+      - "shops"
+      - "economyshop"
+    description: "Open the shop menu."
+    usage: "/shop"
+    permission: ""
+    player-only: true
+
+    # DeluxeMenus menu id, usually the menu file name without .yml.
+    menu: "shop"
+
+    # Direct API opening avoids giving players /dm open permissions.
+    # This is reflection-based, so the plugin still loads without a hard
+    # DeluxeMenus compile dependency.
+    open-via-deluxemenus-api: true
+
+    # Used when the API is unavailable or the menu id cannot be opened directly.
+    # Placeholders: <player>, <uuid>, <menu>, <label>, <args>, <arg:1>, <arg:2>
+    fallback:
+      enabled: true
+      as: "console" # console or player
+      command: "dm open <menu> <player>"
+
+  # Example extra command:
+  # ranks:
+  #   enabled: true
+  #   command: "ranks"
+  #   aliases:
+  #     - "rank"
+  #   description: "Open the ranks menu."
+  #   usage: "/ranks"
+  #   permission: ""
+  #   player-only: true
+  #   menu: "ranks"
+  #   open-via-deluxemenus-api: true
+  #   fallback:
+  #     enabled: true
+  #     as: "console"
+  #     command: "dm open <menu> <player>"

@@ -1,0 +1,20 @@
+name: DeluxeMenusCommandPreview
+version: 0.1.0
+main: dev.deluxecommandpreview.DeluxeMenusCommandPreviewPlugin
+api-version: '1.18'
+author: SQWARE / Conflict
+website: https://sqware.gg
+description: Registers bridge commands so DeluxeMenus menu aliases preview as valid commands.
+softdepend:
+  - DeluxeMenus
+commands:
+  menupreviewbridge:
+    description: Manage DeluxeMenusCommandPreview.
+    usage: /menupreviewbridge
+    aliases:
+      - mpb
+      - commandpreviewbridge
+permissions:
+  deluxemenuscommandpreview.admin:
+    description: Allows reloading and inspecting bridge command registrations.
+    default: op
