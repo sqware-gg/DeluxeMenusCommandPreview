@@ -1,7 +1,7 @@
 name: DeluxeMenusCommandPreview
 version: 0.1.0
 main: dev.deluxecommandpreview.DeluxeMenusCommandPreviewPlugin
-api-version: '1.18'
+api-version: '26.1.2'
 author: SQWARE / Conflict
 website: https://sqware.gg
 description: Registers bridge commands so DeluxeMenus menu aliases preview as valid commands.
